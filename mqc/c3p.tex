@@ -221,4 +221,39 @@ H\ket{\Psi_0} &=
 \end{aligned}
 \]
 
+\item\label{c3p8} First order correction to $H$.
+From \eqref{c3e52},
+\[
+V = \sum_{i=1}^N\sum_{j>i}\frac{1}{r_{ij}} - \sum_{i=1}^N v^{HF}(i).
+\]
+We will first calculate,
+\[
+\braket{\Psi_0|\sum_{i=1}^N\sum_{j>i}\frac{1}{r_{ij}}|\Psi_0} =
+\frac{1}{2}\sum_{a=1}^N\sum_{b=1}^N \braket{ab||ab},
+\]
+where we used table 2.6 of the book to evaluate the integral. Next, we use table
+2.5 to compute
+\[
+\begin{aligned}
+\braket{\Psi_0|\sum_{i=1}^N v^{HF}|\Psi_0} &= \sum_{a=1}^N\braket{\chi_a|v^{HF}
+|\chi_a} \\
+ &= \sum_{a=1}^N\sum_{b=1}^N\braket{\chi_a|J_b(1) - K_b(1)|\chi_a} \\
+ &= \sum_{a=1}^N\sum_{b=1}^N\iint d\vec{x}_1 d\vec{x}_2 \chi_a^\ast(\vec{x}_1)
+    \chi_b^\ast(\vec{x}_2)
+ r_{12}^{-1}\chi_b(\vec{x}_2)\chi_a(\vec{x}_1) - \\
+ &\quad\iint d\vec{x}_1 d\vec{x}_2 
+    \chi_a^\ast(\vec{x}_1)\chi_b^\ast(\vec{x}_2)r_{12}^{-1}\chi_a(\vec{x}_2)
+    \chi_b(\vec{x}_1) \\
+ &= \sum_{a=1}^N\sum_{b=1}^N[aa|bb] - [ab|ba] \\
+ &= \sum_{a=1}^N\sum_{b=1}^N\braket{ab||ab}
+\end{aligned}
+\]
+so that
+\[
+\begin{aligned}
+\braket{\Psi_0|V|\Psi_0} &= \frac{1}{2}\sum_{a=1}^N\sum_{b=1}^N \braket{ab||ab}
+- \sum_{a=1}^N\sum_{b=1}^N\braket{ab||ab} \\
+&= -\frac{1}{2}\sum_{a=1}^N\sum_{b=1}^N \braket{ab||ab}
+\end{aligned}
+\]
 \end{enumerate}

@@ -346,9 +346,9 @@ so that
 \varepsilon_i &= \braket{i|f|i} \\
  &= \braket{i|h|i} + \sum_b(\braket{i|J_b|i} - \braket{i|K_b|i}) \\
  &= \braket{i|h|i} + \sum_b([ii|bb] - [ib|bi]) \\
- &= \braket{i|h|i} + \sum_b(\braket{ib|ib} - \braket{ib|bi} (\text{ ref. } 
+ &= \braket{i|h|i} + \sum_b(\braket{ib|ib} - \braket{ib|bi} (\text{ref. } 
  \eqref{c2e91}) \\
- &= \braket{i|h|i} + \sum_b\braket{ib||ib} (\text{ ref. }\eqref{c2e88}
+ &= \braket{i|h|i} + \sum_b\braket{ib||ib} (\text{ref. }\eqref{c2e88}
 \end{aligned}
 \end{equation}
 This equation gives interesting results for occupied and virtual orbitals. Since
@@ -456,9 +456,9 @@ approximation, we write
 \end{equation}
 where the next higher order terms could be a linear combination of the doubly
 excited determinants expresses as the sum
-\[
+\begin{equation}\label{c3e50}
 \sum_{a,b,r,s}c_{ab}^{rs}\ket{\Psi_{ab}^{rs}}.
-\]
+\end{equation}
 Since the Hartree-Fock hamiltonian $H_0$ is a sum of the Fock hamiltonians,
 that is,
 \[
@@ -467,7 +467,32 @@ H_0 = \sum_{i=1}^N f(i)
 and the Hartree-Fock procedure adheres to the constraint
 $\braket{\chi_i|\chi_j} = \delta_{ij}$, rule \ref{c2r5} of the previous section
 assures us that
-\begin{equation}\label{c3e50}
+\begin{equation}\label{c3e51}
 \braket{\Psi_0|H|\Psi_a^r} = 0.
 \end{equation}
 This is \emph{Brillouin's theorem}.
+
+\section{The Hartree-Fock hamiltonian}\label{c3s5}
+We show in the solution to problem \ref{c3p7} that the ground state Slater
+determinant $\ket{\Psi_0}$ is an eigenstate of the Hartree-Fock hamiltonian
+$H_0$ of equation \eqref{c3e50} but with eigenvalue $\sum_a \varepsilon_a$ which
+is not the same as the Hartree-Fock ground state energy of \eqref{c2e110}. That
+should not surprise us because the molecular hamiltonian is $H$ and not $H_0$.
+The difference between the two is
+\begin{equation}\label{c3e52}
+\begin{aligned}
+V &= H - H_0 \\
+ &= \sum_{i=1}^N h(i) + \sum_{i=1}^N\sum_{j=1}^N\frac{1}{r_{ij}} - \sum_{i=1}^N
+ f(i) \\
+ &= \sum_{i=1}^N h(i) + \sum_{i=1}^N\sum_{j>i}\frac{1}{r_{ij}} - \sum_{i=1}^N
+ h(i) - \sum_{i=1}^N v^{HF}(i) \\
+ &= \sum_{i=1}^N\sum_{j>i}\frac{1}{r_{ij}} - \sum_{i=1}^N v^{HF}(i).
+\end{aligned}
+\end{equation}
+The $V$ given by \eqref{c3e52} can be viewed as a perturbation of the
+Hartree-Fock hamiltonian giving the true molecular hamiltonian. Therefore, the
+ground state energy of the true molecular hamiltonian is
+\begin{equation}\label{c3e53}
+E_0 = \braket{\Psi_0|H|\Psi_0} = \sum_a\varepsilon_a + \braket{\Psi_0|V|\Psi_0}.
+\end{equation}
+
