@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{braket}
+\usepackage{bm}
+\begin{document}
+\section{The time-reversal operator}
+Let $\hat{\Theta}$ be the time reversal operator and $\hat{\bm{r}}, 
+\hat{\bm{p}}$ and $\hat{\bm{J}}$ be the position, momentum and angular momentum
+operators. Under time reversal, the position remains invariant but momentum and 
+angular momentum flip signs. If $\ket{\psi}$ is a state of the system and if
+$\ket{\psi^\prime} = \Theta\ket{\psi}$ then saying that time reversal does not
+affect position measurements is equivalent to saying that
+\[
+\braket{\psi|\hat{\bm{r}}|\psi} = \braket{\psi^\prime|\hat{\bm{r}}|\psi^\prime},
+\]
+or that 
+\[
+\braket{\psi|\hat{\bm{r}}|\psi} = 
+\braket{\psi|\hat{\Theta}^\dagger\hat{\bm{r}}\hat{\Theta}|\psi}.
+\]
+If this is true for any state $\ket{\psi}$ then we must have
+\begin{equation}\label{e1}
+\hat{\bm{r}} = \hat{\Theta}^\dagger\hat{\bm{r}}\hat{\Theta}
+\end{equation}
+
+Since the time reversal flips the sign of momentum measurements, we must have
+\[
+\braket{\psi|\hat{\bm{p}}|\psi} =-\braket{\psi^\prime|\hat{\bm{p}}|\psi^\prime},
+\]
+so that
+\[
+\braket{\psi|\hat{\bm{p}}|\psi} = 
+-\braket{\psi|\hat{\Theta}^\dagger\hat{\bm{p}}\hat{\Theta}|\psi}.
+\]
+Since this is true for all states, $\ket{\psi}$, we must have
+\begin{equation}\label{e2}
+\hat{\bm{p}} = -\hat{\Theta}^\dagger\hat{\bm{p}}\hat{\Theta}
+\end{equation}
+Likewise, for the angular momentum operator, we must have
+\begin{equation}\label{e3}
+\hat{\bm{J}} = -\hat{\Theta}^\dagger\hat{\bm{J}}\hat{\Theta}
+\end{equation}
+\end{document}
