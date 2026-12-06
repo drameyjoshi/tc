@@ -4,64 +4,219 @@
 \usepackage{bm}
 \begin{document}
 \section{The time-reversal operator}
-Let $\hat{\Theta}$ be the time reversal operator and $\hat{\bm{r}}, 
-\hat{\bm{p}}$ and $\hat{\bm{J}}$ be the position, momentum and angular momentum
+Let $\Theta$ be the time reversal operator and $\bm{r}, 
+\bm{p}$ and $\bm{J}$ be the position, momentum and angular momentum
 operators. Under time reversal, the position remains invariant but momentum and 
 angular momentum flip signs. If $\ket{\psi}$ is a state of the system and if
 $\ket{\psi^\prime} = \Theta\ket{\psi}$ then saying that time reversal does not
 affect position measurements is equivalent to saying that
 \[
-\braket{\psi|\hat{\bm{r}}|\psi} = \braket{\psi^\prime|\hat{\bm{r}}|\psi^\prime},
+\braket{\psi|\bm{r}|\psi} = \braket{\psi^\prime|\bm{r}|\psi^\prime},
 \]
 or that 
 \[
-\braket{\psi|\hat{\bm{r}}|\psi} = 
-\braket{\psi|\hat{\Theta}^\dagger\hat{\bm{r}}\hat{\Theta}|\psi}.
+\braket{\psi|\bm{r}|\psi} = 
+\braket{\psi|\Theta ^\dagger\bm{r}\Theta |\psi}.
 \]
 If this is true for any state $\ket{\psi}$ then we must have
 \begin{equation}\label{e1}
-\hat{\bm{r}} = \hat{\Theta}^\dagger\hat{\bm{r}}\hat{\Theta}
+\bm{r} = \Theta ^\dagger\bm{r}\Theta 
 \end{equation}
 
 Since the time reversal flips the sign of momentum measurements, we must have
 \[
-\braket{\psi|\hat{\bm{p}}|\psi} =-\braket{\psi^\prime|\hat{\bm{p}}|\psi^\prime},
+\braket{\psi|\bm{p}|\psi} =-\braket{\psi^\prime|\bm{p}|\psi^\prime},
 \]
 so that
 \[
-\braket{\psi|\hat{\bm{p}}|\psi} = 
--\braket{\psi|\hat{\Theta}^\dagger\hat{\bm{p}}\hat{\Theta}|\psi}.
+\braket{\psi|\bm{p}|\psi} = 
+-\braket{\psi|\Theta ^\dagger\bm{p}\Theta |\psi}.
 \]
 Since this is true for all states, $\ket{\psi}$, we must have
 \begin{equation}\label{e2}
-\hat{\bm{p}} = -\hat{\Theta}^\dagger\hat{\bm{p}}\hat{\Theta}
+\bm{p} = -\Theta ^\dagger\bm{p}\Theta 
 \end{equation}
 Likewise, for the angular momentum operator, we must have
 \begin{equation}\label{e3}
-\hat{\bm{J}} = -\hat{\Theta}^\dagger\hat{\bm{J}}\hat{\Theta}
+\bm{J} = -\Theta ^\dagger\bm{J}\Theta 
 \end{equation}
 
-Since $[\hat{x}, \hat{p}_x] = i\hbar$ must always be true,
+Since $[x, p_x] = i\hbar$ must always be true,
 \[
 \begin{aligned}
-\hat{x}\hat{p}_x - \hat{p}_x\hat{x} &= i\hbar \\
-\hat{\Theta}\hat{x}\hat{p}_x - \hat{\Theta}\hat{p}_x\hat{x} &=
-i\hbar\hat{\Theta} \\
-\hat{\Theta}\hat{x}\hat{p}_x\hat{\Theta}^\dagger -
-\hat{\Theta}\hat{p}_x\hat{x}\hat{\Theta}^\dagger &=
-i\hbar\hat{\Theta}\hat{\Theta}^\dagger \\
-\hat{\Theta}\hat{x}\hat{\Theta}^\dagger\hat{\Theta}\hat{p}_x\hat{\Theta}^\dagger -
-\hat{\Theta}\hat{p}_x\hat{\Theta}^\dagger\hat{\Theta}\hat{x}\hat{\Theta}^\dagger &=
-i\hbar\hat{\Theta}\hat{\Theta}^\dagger 
+xp_x - p_xx &= i\hbar \\
+\Theta xp_x - \Theta p_xx &=
+i\hbar\Theta  \\
+\Theta xp_x\Theta ^\dagger -
+\Theta p_xx\Theta ^\dagger &=
+i\hbar\Theta \Theta ^\dagger \\
+\Theta x\Theta ^\dagger\Theta p_x\Theta ^\dagger -
+\Theta p_x\Theta ^\dagger\Theta x\Theta ^\dagger &=
+i\hbar\Theta \Theta ^\dagger 
 \end{aligned}
 \]
 Using equations \eqref{e1} and \eqref{e2} we get
 \[
--\hat{x}\hat{p}_x + \hat{p}_x\hat{x} = i\hbar\hat{\Theta}\hat{\Theta}^\dagger 
+-xp_x + p_xx = i\hbar\Theta \Theta ^\dagger 
 \]
 To keep the position-momentum commutation relation unchanged, we must have
 \begin{equation}\label{e4}
-\hat{\Theta}\hat{\Theta}^\dagger = -1.
+\Theta \Theta ^\dagger = -1.
 \end{equation}
 Thus, the time-reversal operator is \emph{anti-unitary}.
+
+\section{Anti-linear operators}
+We will use the functional notation in this section instead of the Dirac bra-ket
+notation. An operator $A$ is said to be anti-linear if
+\begin{equation}\label{e5}
+\begin{aligned}
+A(\psi + \phi) &= A\psi + A\phi \\
+A\ket{c\psi} &= c^\ast A\psi,
+\end{aligned}
+\end{equation}
+where $c \in \mathbb{C}$. The complex conjugation operator $K$ is an anti-linear
+operator. We can illustrate this statement using the example,
+\[
+K\left(c\begin{bmatrix}x \\ y \end{bmatrix}\right) = c^\ast\begin{bmatrix}
+x^\ast \\ y^\ast\end{bmatrix} = c^\ast K\begin{bmatrix}x \\ y
+\end{bmatrix}.
+\]
+
+An anti-linear operator $A$ on a Hilbert space $\mathcal{H}$ is said to be
+anti-unitary if
+\begin{equation}\label{e6}
+(A\psi, A\phi) = (\psi, \phi)^\ast.
+\end{equation}
+where $(\cdot, \cdot)$ denotes the inner product.
+
+The adjoint of an anti-linear operator is defined as
+\begin{equation}\label{e7}
+(\psi, A\phi) = (A^\dagger\psi, \phi)^\ast.
+\end{equation}
+Contrast this with the definition of the adjoint of a linear operator,
+\begin{equation}\label{e8}
+\braket{\phi|L|\psi} = \braket{\psi|L^\dagger|\phi}^\ast \Rightarrow
+(\phi, L\psi) = (\psi, L^\dagger\phi)^\ast = (L^\dagger\phi,
+\psi).
+\end{equation}
+
+From equations \eqref{e6} and \eqref{e7},
+\[
+(A\psi, A\phi) = (\psi, \phi)^\ast \Rightarrow (A^\dagger
+A\psi, \phi)^\ast = (\psi, \phi)^\ast \Rightarrow
+(A^\dagger A\psi, \phi) = (\psi, \phi).
+\]
+If this is true for all functions $\psi$ and $\phi$, we must have
+\begin{equation}\label{e9}
+A^\dagger A = 1.
+\end{equation}
+We can similarly show that
+\begin{equation}\label{e10}
+AA^\dagger = 1.
+\end{equation}
+Thus, the adjoints of linear and anti-linear operators satisfy the same
+equations but are defined differently.
+
+We next show that if $K$ is the complex conjugation operator, $L$ is a linear
+operator then
+\begin{equation}\label{e11}
+A = KL
+\end{equation}
+is an anti-linear operator. For,
+\[
+(\phi, KL\psi) = (K^\dagger\phi, L\psi)^\ast = (L^\dagger K^\dagger\phi,
+\psi)^\ast = (A^\dagger\phi, \psi)^\ast.
+\]
+
+The complex conjugate operator is also idempotent, that is,
+\begin{equation}\label{e12}
+K^2 = 1.
+\end{equation}
+Since it is also anti-unitary, $KK^\dagger = 1 \Rightarrow K^2K^\dagger = K
+\Rightarrow K^\dagger = K$. That is, $K$ is also self-adjoint.
+
+\section{Kramer's theorem}
+From equation \eqref{e3}, we must have
+\begin{equation}\label{e13}
+\bm{S} = -\Theta ^\dagger\bm{S}\Theta ,
+\end{equation}
+where $\bm{S}$ is the spin angular momentum operator. For a single fermion,
+$\bm{S} = \bm{\sigma }/2$ in atomic units where 
+\begin{equation}\label{e14}
+\bm{\sigma} = e_x\sigma_x + e_y\sigma_y + e_z\sigma_z,
+\end{equation}
+where $\sigma_x, \sigma_y, \sigma_z$ are Pauli matrices. Since $\Theta$ is
+anti-unitary, it can be written as $\Theta = KU$, where $K$ is the complex
+conjugate operator and $U$ is a unitary operator. Therefore,
+$\Theta^\dagger\bm{\sigma}\Theta = -\bm{\sigma}$ implies,
+\begin{equation}\label{e15}
+\begin{aligned}
+\Theta^\dagger\sigma_x\Theta = -\sigma_x &\Rightarrow U^\dagger K\sigma_x KU =
+-\sigma_x \\
+\Theta^\dagger\sigma_y\Theta = -\sigma_y &\Rightarrow U^\dagger K\sigma_y KU =
+-\sigma_y \\
+\Theta^\dagger\sigma_z\Theta = -\sigma_z &\Rightarrow U^\dagger K\sigma_z KU =
+-\sigma_z 
+\end{aligned}
+\end{equation}
+It is easy to verify that
+\begin{equation}\label{e16}
+\begin{aligned}
+K\sigma_x K &=& \sigma_x \\
+K\sigma_y K &=&-\sigma_y \\
+K\sigma_z K &=& \sigma_z
+\end{aligned}
+\end{equation}
+so that we must have
+\begin{equation}\label{e17}
+\begin{aligned}
+U^\dagger\sigma_x U &= -\sigma_x \\
+U^\dagger\sigma_y U &= +\sigma_y \\
+U^\dagger\sigma_z U &= -\sigma_z 
+\end{aligned}
+\end{equation}
+Since $U$ is unitary, these equations imply that 
+\[
+\begin{aligned}
+\sigma_x U = -U\sigma_x &\Rightarrow \{\sigma_x, U\} = 0 \\
+\sigma_y U = +U\sigma_y &\Rightarrow [\sigma_y, U] = 0 \\
+\sigma_z U = -U\sigma_z &\Rightarrow \{\sigma_z, U\} = 0 
+\end{aligned}
+\]
+Thus, $U$ must commute with $\sigma_y$ and anti-commute with $\sigma_x$ and
+$\sigma_z$. As the Pauli matrices anti-commute with each other and every matrix
+commutes with itself, we can choose $U = e^{i\alpha}\sigma_y$, so that
+\[
+U^\dagger = \begin{bmatrix}0 & -ie^{-i\alpha} \\ ie^{-i\alpha} & 0\end{bmatrix}
+\]
+and
+\[
+UU^\dagger = \begin{bmatrix}0 & -ie^{i\alpha}\\ie^{i\alpha} & 0\end{bmatrix}
+\begin{bmatrix}0 & -ie^{-i\alpha} \\ ie^{-i\alpha} & 0\end{bmatrix} = 
+\begin{bmatrix}1 & 0 \\ 0 & 1\end{bmatrix}
+\]
+We choose $\alpha = \pi/2$ so that
+\begin{equation}\label{e18}
+U = -i\sigma_y.
+\end{equation}
+and hence the time-reversal operator is
+\begin{equation}\label{e19}
+\Theta = -i\sigma_y K.
+\end{equation}
+It is easy to check that
+\begin{equation}\label{e20}
+\Theta^2 = -1.
+\end{equation}
+
+If there are $N$ independent fermions, then the total time reversal operator is
+\begin{equation}\label{e21}
+\Theta = \bigotimes_{k=1}^N\Theta_k
+\end{equation}
+so that
+\begin{equation}\label{e22}
+\Theta^2 = \prod_{k=1}^N (-1)^N.
+\end{equation}
+A system is said to be in \emph{Kramer's state} if it has an odd number of
+fermions.
+
 \end{document}
