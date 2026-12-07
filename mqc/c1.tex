@@ -174,7 +174,7 @@ Let
 \begin{equation}\label{c1e8}
 H_{ij} = \braket{\Psi_i|H|\Psi_j}.
 \end{equation}
-$H$ being hermitian and $\{\ket{\Psi_i}\}$ being real-valuef guarantees
+$H$ being hermitian and $\{\ket{\Psi_i}\}$ being real-valued guarantees
 that
 \begin{equation}\label{c1e9}
 H_{ij} = H_{ji}.
@@ -223,7 +223,7 @@ H\vec{c} = E\vec{c}.
 \end{equation}
 Since $H$ is symmetric and real-valued, the eigenvalues $E_1, \ldots, E_N$ are
 real. We label them so that $E_1 \le E_2 \le \ldots \le E_N$. Let $\vec{c}^1,
-\ldots \vec{c}^N$ be the corresponding eigenvectors which can be chosen to be
+\ldots,\vec{c}^N$ be the corresponding eigenvectors which can be chosen to be
 orthonormal. Each of these eigenvectors gives the $N$ coefficients in 
 \eqref{c1e7}. Thus, we get $N$ trial functions
 \begin{equation}\label{c1e18}
@@ -232,13 +232,13 @@ orthonormal. Each of these eigenvectors gives the $N$ coefficients in
 They are guaranteed to be orthonormal because
 \begin{equation}\label{c1e19}
 \braket{\Phi^a|\Phi^b} = \sum_{ij}c^a_ic^b_j\braket{\Psi_i|\Psi_j} = 
-\sum_i c^a_ic^b_j = \delta_{ab},
+\sum_i c^a_ic^b_i = \delta_{ab},
 \end{equation}
 where in the second term we used orthonormality of the basis functions and in
 the third term we used the orthonormality of $\{\vec{c}^i\}$. The equation
 \begin{equation}\label{c1e20}
 \braket{\tilde{\Phi}^a|H|\tilde{\Phi}^a} = \sum_{i,j}c_i^ac_j^a\braket{
-\Psi_i|H|\Psi_j} = \sum_{i,j}c_i^a H_{ij} c_j^a = E_a\sum_i{c_i^a}^2
+\Psi_i|H|\Psi_j} = \sum_{i,j}c_i^a H_{ij} c_j^a = E_a\sum_i(c_i^a)^2
 = E_a.
 \end{equation}
 Thus, the eigenvalues of \eqref{c1e17} are the expectation values of the 
@@ -331,7 +331,7 @@ E = -\frac{5}{16} \pm \frac{3}{16}\left(1 + \frac{1}{2}\frac{256}{9}
 so that
 \[
 E_- = -\frac{1}{2} - \frac{1}{2}\frac{3}{16}\frac{256}{9}\frac{32768}{59049}F^2
-= -\frac{1}{1} - \frac{1}{2}(2.9596 F^2).
+= -\frac{1}{2} - \frac{1}{2}(2.9596 F^2).
 \]
 
 \section{Standard integrals}
@@ -448,7 +448,8 @@ $g:\mathbb{R}^3 \rightarrow \mathbb{R}$. If there was no constraint, we
 would have equated $\grad f = 0$. However the constraint requires us to traverse
 the surface $z = f(x, y)$ along the curve $g(x, y, z) = c$. In general, 
 travelling along the curve $g(x, y, z) = c$ involves crossing the level curves
-of $f$. However, at the extrema, the level curves of $f$ are tangential to $g$
+of $f$. However, at the constrained extrema, the level curves of $f$ are 
+tangential to $g$
 or that the gradients of the two functions are parallel to each other. Therefore,
 there exists a constant $\lambda$ such that $\grad f = \lambda\grad g$. 
 Equivalently, the condition for constrained optimisation is
