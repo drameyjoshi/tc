@@ -332,7 +332,9 @@ wavefunctions are more localised.
 
 \item Electrons are indistinguishable. One can only describe their occupancy
 at various energy levels. Each of those energy levels are characterised by
-their orbitals which extend over all space.
+their orbitals which extend over all space. "Inner" electrons are no different
+from the "outer" electrons. The terms "inner" and "outer" only denote lower and
+higher energy levels.
 
 \item $|\psi|^2$ of electrons and nuclei in molecules is independent of time.
 There is no motion in the classical sense. Angular momentum of electrons is
@@ -555,7 +557,7 @@ and $\phi_2$. Thus, with respect to common origin, they are $\phi_1(\vec{r} -
 \vec{R}_1)$ and $\phi_2(\vec{r} - \vec{R}_2)$. We assume them to be normalised.
 We define the overlap between them as
 \begin{equation}\label{c2e51}
-S_{ij} = \int d\vec{r}\phi_1^\ast(\vec{r}-\vec{R}_1)\phi_2(\vec{r} - \vec{R}_2).
+S_{12} = \int d\vec{r}\phi_1^\ast(\vec{r}-\vec{R}_1)\phi_2(\vec{r} - \vec{R}_2).
 \end{equation}
 It is a function of $\vec{R}_1 - \vec{R}_2$. As $|\vec{R}_1 - \vec{R}_2| 
 \rightarrow 0$, $S_{ij} \rightarrow 1$ and as $|\vec{R}_1 - \vec{R}_2|
@@ -578,9 +580,9 @@ expressions. The two spatial molecular orbitals give rise to four spin orbitals
 \begin{empheq}[right=\empheqrbrace]{equation}
 \begin{aligned}
 \chi_1(\vec{x}) &= \psi_1(\vec{r})\alpha(\omega) \\
-\chi_1(\vec{x}) &= \psi_1(\vec{r})\beta(\omega) \\
-\chi_2(\vec{x}) &= \psi_2(\vec{r})\alpha(\omega) \\
-\chi_2(\vec{x}) &= \psi_2(\vec{r})\beta(\omega) 
+\chi_2(\vec{x}) &= \psi_1(\vec{r})\beta(\omega) \\
+\chi_3(\vec{x}) &= \psi_2(\vec{r})\alpha(\omega) \\
+\chi_4(\vec{x}) &= \psi_2(\vec{r})\beta(\omega) 
 \end{aligned}\label{c2e54}
 \end{empheq}
 Clearly, $\chi_1$ and $\chi_2$ are degenerate. So are $\chi_3$ and $\chi_4$.
@@ -953,7 +955,7 @@ as
 \end{equation}
 The consistency between these notations can be seen by observing that
 \begin{equation}\label{c2e92}
-\braket{ij|kl} = \braket{ji|lk} \Rightarrow [ik|kl] = [jl|ik],
+\braket{ij|kl} = \braket{ji|lk} \Rightarrow [ik|jl] = [jl|ik],
 \end{equation}
 The equality between the chemists' notation is clearer if we remember that
 $\vec{x}_1$ and $\vec{x}_2$ can be swapped without changing the value of the
@@ -961,7 +963,8 @@ integral.
 
 \subsection{Rules for manipulating integrals}
 \begin{enumerate}
-\item\label{c2r1} If $\ket{K} = \ket{\chi_m(1)\chi_n(2)\ldots}$, where each spin orbital is
+\item\label{c2r1} If $\ket{K} = \ket{\chi_m(1)\chi_n(2)\ldots}$, where each 
+spin orbital is
 normalised then $\braket{K|K} = 0$. If $\ket{L} = \ket{\chi_m^\op(1)\chi_n^\op(2)
 \ldots}$ and if at least one of these spin orbitals is different from the ones 
 in $\ket{K}$ then $\braket{K|L} = 0$.
@@ -1351,7 +1354,7 @@ one-electron integrals,
 \end{equation}
 Thus both $[\psi_1|h|\psi_1]$ and $[\bar{\psi}_1|h|\bar{\psi}_1]$ map to the
 same symbol $(\psi_1|h|\psi_1)$. That is natural because $\psi_1$ and 
-$\bar{\psi}_1$ differ only in their spin parts. This also suggests that 
+$\bar{\psi}_1$ differ only in their spin parts. This also suggests that by
 introducing the new symbols, we are halving the number of terms to be computed.
 
 Moving to the two-electron integrals,
@@ -1463,7 +1466,7 @@ Using \eqref{c2e106}, the four sums are all equal and
 Substituting \eqref{c2e111} and \eqref{c2e113} in \eqref{c2e110} we get
 \begin{equation}\label{c2e115}
 E_0 = 2\left\{\sum_{a=1}^{N/2}(\psi_a|h|\psi_a) + \sum_{a,b=1}^{N/2}
-\left(2(\psi_a\psi_a|\psi_b\psi_b) - (\psi_a\psi_b|\psi_b\psi_a)\right)\right\}
+\left[(\psi_a\psi_a|\psi_b\psi_b) - (\psi_a\psi_b|\psi_b\psi_a)\right]\right\}
 \end{equation}
 
 \subsection{Coulomb and exchange integrals}
