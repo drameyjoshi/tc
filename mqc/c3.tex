@@ -42,8 +42,9 @@ summed over all $b \ne a$, it is the electrostatic potential due to the $N-1$
 electrons at the position $\vec{x}_1 = (\vec{r}_1, \omega_1)$ of electron 1.
 (Remember that in atomic units, $e = 1$.) Therefore,
 \[
-\int d\vec{x}_2\chi_b^\ast(\vec{x}_2)\chi_b(\vec{x}_2)r_{12}^{-1}
-\chi_a(\vec{x}_1)
+\braket{\chi_a|J_b|\chi_a}
+%\int d\vec{x}_2\chi_b^\ast(\vec{x}_2)\chi_b(\vec{x}_2)r_{12}^{-1}
+%\chi_a(\vec{x}_1)
 \]
 is the electrostatic, repulsive potential energy of electron 1 in the field of
 the remaining $N-1$ electrons. The third term in \eqref{c2e4} is a bit tricky.
@@ -79,8 +80,8 @@ J_b(\vec{x}_1) =
 \int d\vec{x}_2\chi_b^\ast(\vec{x}_2)r_{12}^{-1}\chi_b(\vec{x}_2)
 \end{equation}
 is called the \emph{Coulomb operator}. The terms $K_b(\vec{x}_1)\chi_a(\vec{x}_1)$
-and $J_b(\vec{x}_1)\chi_a(\vec{x}_1)$ are called the \emph{exchange energy} and
-\emph{Coulomb energy}. In terms of these, equation \eqref{c3e4} is
+and $J_b(\vec{x}_1)\chi_a(\vec{x}_1)$ are called the \emph{exchange term} and
+\emph{Coulomb term}. In terms of these, equation \eqref{c3e4} is
 \begin{equation}\label{c3e11}
 h(\vec{x}_1)\chi_a(\vec{x}_1) + \sum_{b \ne a}\left[J_b(\vec{x}_1) - 
 K_b(\vec{x}_1)\right]\chi_a(\vec{x}_1) = \varepsilon_a\chi_a(\vec{x}_1).
@@ -110,6 +111,7 @@ The expectation values of these operators are
 \chi_b(\vec{x}_1)r_{12}^{-1}\chi_b^\ast(\vec{x}_2)\chi_a(\vec{x}_2) = [ab|ba] 
 \label{c3e15}
 \end{align}
+They represent the \emph{Coulomb energy} and \emph{Exchange energy}.
 
 \section{Derivation of Hartree-Fock equation}\label{c3s2}
 We will derive equation \eqref{c3e4} by minimising \eqref{c3e3} subject to the
@@ -242,11 +244,11 @@ It is called the \emph{Hartree-Fock} potential.
 Let $U$ be a unitary transformation that takes the spin orbitals $\{\chi_a\}$
 to $\{\chi_a^\op\}$. Thus,
 \begin{equation}\label{c3e28}
-\chi_a^\op = \sum_{b}U_{ab}\chi_b
+\chi_a^\op = \sum_{b}\chi_bU_{ba}
 \end{equation}
 and
 \begin{equation}\label{c3e29}
-\chi_a^{\op\ast} = \sum_b U_{ab}^\ast \chi_b^\ast.
+\chi_a^{\op\ast} = \sum_b \chi_b^\ast U_{ba}^\ast .
 \end{equation}
 Since $U$ is unitary, $UU^\dagger = U^\dagger U =  I$, that is
 \begin{equation}\label{c3e30}
@@ -262,10 +264,12 @@ exchange operators in the primed basis then,
 \sum_b J_b^\op(1) &= 
 \sum_b \int d\vec{x}_2\chi_b^{\op\ast}(2)r_{12}^{-1}\chi_b^\op(2) \\
  &=\sum_b 
- \int d\vec{x}_2\sum_{c,d}U_{bc}^\ast\chi_c^\ast(2)r_{12}^{-1}U_{bd}\chi_d(2) \\
+ \int d\vec{x}_2\sum_{c,d}U_{cb}^\ast\chi_c^\ast(2)r_{12}^{-1}U_{db}\chi_d(2) \\
  &=\sum_{c,d} 
- \int d\vec{x}_2\sum_bU_{bc}^\ast U_{bd}\chi_c^\ast(2)r_{12}^{-1}\chi_d(2) \\
- &= \sum_{c,d} \int d\vec{x}_2\delta_{cd}\chi_c^\ast(2)r_{12}^{-1}\chi_d(2) \\
+ \int d\vec{x}_2\sum_bU_{cb}^\ast U_{db}\chi_c^\ast(2)r_{12}^{-1}\chi_d(2) \\
+ &=\sum_{c,d} 
+ \int d\vec{x}_2\sum_bU_{db}U_{bc}^\dagger \chi_c^\ast(2)r_{12}^{-1}\chi_d(2) \\
+ &= \sum_{c,d} \int d\vec{x}_2\delta_{dc}\chi_c^\ast(2)r_{12}^{-1}\chi_d(2) \\
  &= \sum_c \int d\vec{x}_2 \chi_c^\ast(2)r_{12}^{-1}\chi_c(2) \\
  &= \sum_c J_c(1) = \sum_b J_b(1)
 \end{aligned}
@@ -275,12 +279,14 @@ and
 \begin{aligned}
 \sum_b K_b^\op(1) &= 
 \sum_b \int d\vec{x}_2\chi_b^{\op\ast}(2)r_{12}^{-1}P_{12}\chi_b^\op(2) \\
- &=\sum_b \int d\vec{x}_2\sum_{c,d}U_{cb}^\ast\chi_c^\ast(2)r_{12}^{-1}
-   P_{12}U_{bd}\chi_d(2) \\
- &=\sum_{c,d} \int d\vec{x}_2\sum_bU_{cb}^\ast U_{bd}\chi_c^\ast(2)r_{12}^{-1}
+ &=\sum_b \int d\vec{x}_2\sum_{c,d}U_{bc}^\ast\chi_c^\ast(2)r_{12}^{-1}
+   P_{12}U_{db}\chi_d(2) \\
+ &=\sum_{c,d} \int d\vec{x}_2\sum_bU_{bc}^\ast U_{db}\chi_c^\ast(2)r_{12}^{-1}
+   P_{12}\chi_d(2) \\
+ &=\sum_{c,d} \int d\vec{x}_2\sum_bU_{db}U_{cb}^\dagger \chi_c^\ast(2)r_{12}^{-1}
    P_{12}\chi_d(2) \\
  &= \sum_{c,d} 
-    \int d\vec{x}_2\delta_{cd}\chi_c^\ast(2)r_{12}^{-1}P_{12}\chi_d(2) \\
+    \int d\vec{x}_2\delta_{dc}\chi_c^\ast(2)r_{12}^{-1}P_{12}\chi_d(2) \\
  &= \sum_c \int d\vec{x}_2 \chi_c^\ast(2)r_{12}^{-1}P_{12}\chi_c(2) \\
  &= \sum_c K_c(1) = \sum_b K_b(1)
 \end{aligned}
@@ -309,10 +315,10 @@ Under a unitary transformation it becomes,
 \begin{aligned}
 \varepsilon_{ca}^\op &= \braket{\chi_c^\op|f^\op|\chi_a^\op} \\
  &= \int d\vec{x}_1 \chi_c^{\op\ast}(1) f(1) \chi_a^\op(1) \\
- &= \sum_{d,e} \int d\vec{x}_1 U^\ast_{cd}\chi_d^\ast(1)f(1) U_{ae}\chi_e(1) \\
- &= \sum_{d, e} U^\ast_{cd} \int d\vec{x}_1\chi_d^\ast(1)f(1)\chi_e(1)U_{ae} \\
- &= \sum_{d, e} U^\ast_{cd} \varepsilon_{de}U_{ae} \\
- &= \sum_{d, e} U^\dagger_{dc} \varepsilon_{de} U_{ae}
+ &= \sum_{d,e} \int d\vec{x}_1 U^\ast_{dc}\chi_d^\ast(1)f(1) U_{ea}\chi_e(1) \\
+ &= \sum_{d, e} U^\ast_{dc} \int d\vec{x}_1\chi_d^\ast(1)f(1)\chi_e(1)U_{ea} \\
+ &= \sum_{d, e} U^\ast_{dc} \varepsilon_{de}U_{ea} \\
+ &= \sum_{d, e} U^\dagger_{cd} \varepsilon_{de} U_{ea}
 \end{aligned}
 \end{equation}
 Thus, the Lagrange multipliers vary as
@@ -391,9 +397,9 @@ $N$-electron system that destroys an electron in spin orbital $\chi_c$. Thus,
 \end{equation}
 The ionisation potential of $\chi_c$ is defined as
 \begin{equation}\label{c3e45}
-\text{IP} = ^{N-1}E_c - ^{N}E_0,
+\text{IP} = (^{N-1}E_c) - (^{N}E_0),
 \end{equation}
-where $^{N-1}E_c$ is the energy of $N-1$-electron system in which the electron
+where $^{N-1}E_c$ is the energy of $(N-1)$-electron system in which the electron
 in spin orbital $\chi_c$ is removed and the rest of the electrons remain in the
 same spin orbitals as they were in the $N$-electron system. Strictly speaking,
 this is an approximation. The minimal energy states of the $N-1$-electon systems
@@ -427,10 +433,11 @@ is called \emph{Koopmans' theorem}.
 
 Likewise, the electron affinity is defined as 
 \begin{equation}\label{c3e47}
-\text{EA} = ^NE_0 - ^{N+1}E^r,
+\text{EA} = (^NE_0) - (^{N+1}E^r),
 \end{equation}
-where $^{N+1}E^r$ is the energy of the $N+1$-electron system with the $N+1$st
-electron in the spin orbital $\chi_r$. Once again, using \eqref{c3e43},
+where $^{N+1}E^r$ is the energy of the $(N+1)$-electron system with the 
+$(N+1)$st electron in the spin orbital $\chi_r$. Once again, using 
+\eqref{c3e43},
 \[
 \begin{aligned}
 ^NE_0 &= \sum_{a=1}^N\braket{a|h|a} + \frac{1}{2}\sum_{a,b=1}^N\braket{ab||ba}
