@@ -503,3 +503,134 @@ ground state energy of the true molecular hamiltonian is
 E_0 = \braket{\Psi_0|H|\Psi_0} = \sum_a\varepsilon_a + \braket{\Psi_0|V|\Psi_0}.
 \end{equation}
 
+\section{Roothaan equations}\label{c3s6}
+We will now consider the procedure to carry out the SCF optimisation for closed
+shell systems. These are systems with an even number of electrons, all of which
+are paired. Furthermore, the procedure in this section is restricted to
+describing only the ground state. For a system with even number of electrons not
+all of which are paired, we need the restricted open shell Hartree-Fock method.
+For $N$ odd or for open systems we can use the unrestricted Hartree-Fock method.
+
+Restricted spin orbitals have the form
+\begin{equation}\label{c3e54}
+\begin{aligned}
+\chi_i(\vec{x}) &= \psi_{(i+1)/2}(\vec{r})\alpha(\omega) & \text{ } i \text{ even}\\
+\chi_i(\vec{x}) &= \psi_{i/2}(\vec{r})\beta(\omega) & \text{ } i \text{ odd}
+\end{aligned}
+\end{equation}
+or in our shorter notation,
+\begin{equation}\label{c3e55}
+\begin{aligned}
+\chi_i(\vec{x}) &= \psi_{(i+1)/2} & \text{ } i \text{ even} \\
+\chi_i(\vec{x}) &= \bar{\psi}_{(i+1)/2} & \text{ } i \text{ odd} 
+\end{aligned}
+\end{equation}
+so that the ground state is
+\begin{equation}\label{c3e56}
+\ket{\Psi_0} = \ket{\psi_1\bar{\psi}_1\cdots\psi_{N/2}\bar{\psi}_{N/2}}.
+\end{equation}
+
+In the restricted Hartree-Fock (RHF) scheme, the $N$ spin orbitals are derived
+from $N/2$ spatial orbitals. The size of the problem is halved if we choose to
+express the Hartree-Fock equation \eqref{c3e13} in terms of spatial orbitals. We
+first note that
+\begin{equation}\label{c3e57}
+f(\vec{x}_1) = h(\vec{x}_1) + \sum_{c=1}^N\int d\vec{x}_2 \chi_c^\ast(\vec{x}_2)
+r_{12}^{-1}(1 - P_{12})\chi_c(\vec{x}_2)
+\end{equation}
+and
+\begin{equation}\label{c3e58}
+f(\vec{x}_1)\chi_j(\vec{x}_1) = \varepsilon_j\chi_j(\vec{x}_j)
+\end{equation}
+so that
+\begin{equation}\label{c3e59}
+f(\vec{x}_1)\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1) = \varepsilon_j
+\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1)
+\end{equation}
+Multiplying both sides by $\alpha^\ast(\omega_1)$ and integrating gives
+\begin{equation}\label{c3e60}
+\left[\int d\omega_1 \alpha^\ast(\omega_1)f(\vec{x}_1)\alpha(\omega_1)\right]
+\psi_{(j+1)/2}(\vec{r}_1) = \varepsilon_j\psi_{(j+1)/2}(\vec{r}_1).
+\end{equation}
+We denote the term in the square brackets the \emph{closed shell Fock operator}
+and denote it by $f(\vec{r}_1)$ so that \eqref{c3e60} can be written as
+\begin{equation}\label{c3e61}
+f(\vec{r}_1)\psi_{(j+1)/2}(\vec{r}_1) = \varepsilon_j\psi_{(j+1)/2}(\vec{r}_1).
+\end{equation}
+From equations \eqref{c3e60} and \eqref{c3e57},
+\[
+f(\vec{r}_1) = h(\vec{r}_1) + \sum_{c=1}^N\iint d\vec{x}_2d\omega_1\alpha^\ast
+(\omega_1)\chi_c^\ast(\vec{x}_2)r_{12}^{-1}(1 - P_{12})\chi_c(\vec{x}_2)
+\]
+and hence
+\begin{equation}\label{c3e62}
+\begin{aligned}
+h(\vec{r}_1)\psi_{(j+1)/2}(\vec{r}_1)  + & \\
+\sum_{c=1}^N\iint d\vec{x}_2d\omega_1
+\alpha^\ast(\omega_1)\chi_c^\ast(\vec{x}_2)r_{12}^{-1}(1 - P_{12})
+\chi_c(\vec{x}_2)\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1) & = \\
+\varepsilon_j\psi_{(j+1)/2}(\vec{r}_1) &.
+\end{aligned}
+\end{equation}
+We focus our attention on the second term on the left hand side,
+\[
+\begin{aligned}
+\sum_{c=1}^N\iint d\vec{x}_2d\omega_1
+\alpha^\ast(\omega_1)\chi_c^\ast(\vec{x}_2)r_{12}^{-1}(1 - P_{12})
+\chi_c(\vec{x}_2)\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1) = & \\
+\sum_{i=1}^{N/2}\iint d\vec{x}_2d\omega_1
+\alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\alpha^\ast(\omega_2)r_{12}^{-1}
+(1 - P_{12})\psi_{(i+1)/2}(\vec{r}_2)\alpha(\omega_2)\psi_{(j+1)/2}(\vec{r}_1) 
+\alpha(\omega_1)+ & \\
+\sum_{i=1}^{N/2}\iint d\vec{x}_2d\omega_1
+\alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\beta^\ast(\omega_2)r_{12}^{-1}
+(1 - P_{12})\psi_{(i+1)/2}(\vec{r}_2)\beta(\omega_2)\psi_{(j+1)/2}(\vec{r}_1)
+\alpha(\omega_1)= & \\
+\sum_{i=1}^{N/2}\iiint d\vec{r}_2d\omega_1d\omega_2
+\alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\alpha^\ast(\omega_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_2)\alpha(\omega_2)\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1) -  &\\
+\sum_{i=1}^{N/2}\iiint d\vec{r}_2d\omega_1d\omega_2
+\alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\alpha^\ast(\omega_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_1)\alpha(\omega_2)\psi_{(j+1)/2}(\vec{r}_2)\alpha(\omega_1) +  &\\
+\sum_{i=1}^{N/2}\iiint d\vec{r}_2d\omega_1d\omega_2
+\alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\beta^\ast(\omega_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_2)\beta(\omega_2)\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1) -  &\\
+\sum_{i=1}^{N/2}\iiint d\vec{r}_2d\omega_1d\omega_2
+\alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\beta^\ast(\omega_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_1)\beta(\omega_2)\psi_{(j+1)/2}(\vec{r}_2)\alpha(\omega_1) = & 
+\end{aligned}
+\]
+After computing the spin integrals we get
+\[
+\begin{aligned}
+\sum_{i=1}^{N/2}\int d\vec{r}_2
+\psi_{(i+1)/2}^\ast(\vec{r}_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_2)\psi_{(j+1)/2}(\vec{r}_1) -  &\\
+\sum_{i=1}^{N/2}\int d\vec{r}_2
+\psi_{(i+1)/2}^\ast(\vec{r}_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_1)\psi_{(j+1)/2}(\vec{r}_2) +  &\\
+\sum_{i=1}^{N/2}\int d\vec{r}_2
+\psi_{(i+1)/2}^\ast(\vec{r}_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_2)\psi_{(j+1)/2}(\vec{r}_1) =  &\\
+2\sum_{i=1}^{N/2}\int d\vec{r}_2 \psi_{(i+1)/2}^\ast(\vec{r}_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_2)\psi_{(j+1)/2}(\vec{r}_1) -  &\\
+\sum_{i=1}^{N/2}\int d\vec{r}_2 \psi_{(i+1)/2}^\ast(\vec{r}_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_1)\psi_{(j+1)/2}(\vec{r}_2)  &\\
+\end{aligned}
+\]
+so that \eqref{c3e62} becomes
+\begin{equation}\label{c3e63}
+\begin{aligned}
+h(\vec{r}_1)\psi_{(j+1)/2}(\vec{r}_1) + 
+2\sum_{i=1}^{N/2}\int d\vec{r}_2 \psi_{(i+1)/2}^\ast(\vec{r}_2)r_{12}^{-1}
+\psi_{(i+1)/2}(\vec{r}_2)\psi_{(j+1)/2}(\vec{r}_1) -  &\\
+\sum_{i=1}^{N/2}\int d\vec{r}_2 \psi_{(i+1)/2}^\ast(\vec{r}_2)r_{12}^{-1}
+\psi_{(j+1)/2}(\vec{r}_2)\psi_{(i+1)/2}(\vec{r}_1) = &\\
+\varepsilon_j\psi_{(j+1)/2}(\vec{r}_1) &.
+\end{aligned}
+\end{equation}
+The closed-shell Fock operator is thus,
+\begin{equation}\label{c3e64}
+f(\vec{r}_1) = h(\vec{r}_1) + \sum_{i=1}^{N/2}\int d\vec{r}_2
+\psi_{(i+1)/2}^\ast(\vec{r}_2)r_{12}^{-1}(2 - P_{12})\psi_{(i+1)/2}(\vec{r}_2).
+\end{equation}
