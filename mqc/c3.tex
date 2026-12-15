@@ -634,3 +634,21 @@ The closed-shell Fock operator is thus,
 f(\vec{r}_1) = h(\vec{r}_1) + \sum_{i=1}^{N/2}\int d\vec{r}_2
 \psi_{(i+1)/2}^\ast(\vec{r}_2)r_{12}^{-1}(2 - P_{12})\psi_{(i+1)/2}(\vec{r}_2).
 \end{equation}
+We define the \emph{closed shell Coulomb and exchange} operators as
+\begin{eqnarray}
+J_a\psi(\vec{r}_1) &=& \int d\vec{r}_2 \psi^\ast_a(\vec{r}_2)r_{12}^{-1}
+\psi_a(\vec{r}_2)\psi(\vec{r}_1) \label{c3e65} \\
+K_a\psi(\vec{r}_1) &=& \int d\vec{r}_2 \psi^\ast_a(\vec{r}_2)r_{12}^{-1}
+\psi(\vec{r}_2)\psi_a(\vec{r}_1)\label{c3e66} 
+\end{eqnarray}
+Note that the terms on the lhs are a function of $\vec{r}_1$.
+
+In terms of these operators,
+\begin{equation}\label{c3e67}
+f(1) = h(1) + \sum_{i=1}^{N/2}(2J_a(1) - K_a(1)
+\end{equation}
+and the closed-shell Hartree-Fock equation is
+\begin{equation}\label{c3e68}
+f(1)\psi_j(1) = \varepsilon_j\psi_j(1).
+\end{equation}
+For an $N$-electron system, there are are $N/2$ of these.
