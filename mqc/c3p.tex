@@ -256,4 +256,70 @@ so that
 &= -\frac{1}{2}\sum_{a=1}^N\sum_{b=1}^N \braket{ab||ab}
 \end{aligned}
 \]
+
+\item\label{c3p9} Orbital energies in terms of spatial orbitals.
+We start from the expression in terms of spin orbitals,
+\[
+\begin{aligned}
+\varepsilon_i &= \braket{\chi_i|h|\chi_j} + \sum_{b=1}^N
+\braket{\chi_i\chi_b||\chi_i\chi_b} \\
+&= \braket{\chi_i|h|\chi_j} + \sum_{b=1}^N \left(\braket{ib|ib} -
+\braket{ib|bi}\right)
+\end{aligned}
+\]
+Let us first handle the simpler term, 
+\[
+\begin{aligned}
+\braket{\chi_i|h|\chi_i} &= \int
+d\vec{x}_1\chi_i^\ast(\vec{x}_1)h\chi_i(\vec{x}_1) \\
+&= \iint d\omega_1 d\vec{r}_1 \sigma_i^\ast(\omega_1)\psi_i^\ast(\vec{r}_1) h
+\sigma_i(\omega_1)\psi_i(\vec{r}_1) \\
+&= \int d\vec{r}_i\psi_i^\ast(\vec{r}_1) h \psi_i(\vec{r}_1) \\
+&= (i|h|i)
+\end{aligned}
+\]
+Next we consider,
+\[
+\begin{aligned}
+\sum_{b=1}^N\braket{ib|ib} &= \sum_{b=1}^N \iint d\vec{x}_1 d\vec{x}_2
+\chi_i^\ast(\vec{x}_1)\chi_b^\ast(\vec{x}_2)r_{12}^{-1}
+\chi_i(\vec{x}_1)\chi_b(\vec{x}_2) \\
+&= \sum_{c=1}^2\sum_{b=1}^N \iint d\vec{r}_1 d\vec{r}_2 \iint d\omega_1 
+ d\omega_2 \\
+&\quad \sigma_i^\ast(\omega_1)\psi_i^\ast(\vec{r}_1)\sigma_b^{c\ast}(\omega_2)
+ \psi_b^\ast(\vec{r}_2)r_{12}^{-1}
+\sigma_i(\omega_1)\psi_i(\vec{r}_1)\sigma_b^c(\omega_2)\psi_b(\vec{r}_2) \\
+&= 2\sum_{b=1}^{N/2}\iint d\vec{r}_1 d\vec{r}_2 \psi_i^\ast(\vec{r}_1)
+\psi_b^\ast(\vec{r}_2)r_{12}^{-1} \psi_i(\vec{r}_1)\psi_b(\vec{r}_2) \\
+&= 2\sum_{b=1}^{N/2}\iint d\vec{r}_1 d\vec{r}_2 \psi_i^\ast(\vec{r}_1)
+\psi_i(\vec{r}_1)r_{12}^{-1} \psi_b^\ast(\vec{r}_2)\psi_b(\vec{r}_2) \\
+&= (ii|bb),
+\end{aligned}
+\]
+because for both values of $c$ the integral over spatial coordinates is the
+same. Finally,
+\[
+\begin{aligned}
+\sum_{b=1}^N\braket{ib|bi} &= \sum_{b=1}^N \iint d\vec{x}_1 d\vec{x}_2
+\chi_i^\ast(\vec{x}_1)\chi_b^\ast(\vec{x}_2)r_{12}^{-1}
+\chi_b(\vec{x}_1)\chi_i(\vec{x}_2) \\
+&= \sum_{c=1}^2\sum_{b=1}^N \iint d\vec{r}_1 d\vec{r}_2 \iint d\omega_1 
+ d\omega_2 \\
+&\quad \sigma_i^\ast(\omega_1)\psi_i^\ast(\vec{r}_1)\sigma_b^{c\ast}(\omega_2)
+ \psi_b^\ast(\vec{r}_2)r_{12}^{-1}
+\sigma_b^c(\omega_1)\psi_b(\vec{r}_1)\sigma_i(\omega_2)\psi_i(\vec{r}_2) \\
+&= \sum_{b=1}^{N/2}\iint d\vec{r}_1 d\vec{r}_2 \psi_i^\ast(\vec{r}_1)
+\psi_b^\ast(\vec{r}_2)r_{12}^{-1} \psi_b(\vec{r}_1)\psi_i(\vec{r}_2) \\
+&= \sum_{b=1}^{N/2}\iint d\vec{r}_1 d\vec{r}_2 \psi_i^\ast(\vec{r}_1)
+\psi_b(\vec{r}_1)r_{12}^{-1}\psi_b^\ast(\vec{r}_2) \psi_i(\vec{r}_2) \\
+&= (ib|bi)
+\end{aligned}
+\]
+because the only surviving term is the one when $\sigma_i = \sigma_b^c$ and the
+former is fixed.
+
+Therefore,
+\[
+\varepsilon_i = (i|h|i) + \sum_{b=1}^{N/2}\left[2(ii|bb) - (ib|bi)\right]
+\]
 \end{enumerate}
