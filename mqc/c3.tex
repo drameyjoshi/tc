@@ -588,16 +588,20 @@ We focus our attention on the second term on the left hand side,
 \alpha(\omega_1)= & \\
 \sum_{i=1}^{N/2}\iiint d\vec{r}_2d\omega_1d\omega_2
 \alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\alpha^\ast(\omega_2)r_{12}^{-1}
-\psi_{(i+1)/2}(\vec{r}_2)\alpha(\omega_2)\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1) -  &\\
+\psi_{(i+1)/2}(\vec{r}_2)\alpha(\omega_2)\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1)
+-  \quad\quad &\\
 \sum_{i=1}^{N/2}\iiint d\vec{r}_2d\omega_1d\omega_2
 \alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\alpha^\ast(\omega_2)r_{12}^{-1}
-\psi_{(i+1)/2}(\vec{r}_1)\alpha(\omega_2)\psi_{(j+1)/2}(\vec{r}_2)\alpha(\omega_1) +  &\\
+\psi_{(i+1)/2}(\vec{r}_1)\alpha(\omega_2)\psi_{(j+1)/2}(\vec{r}_2)\alpha(\omega_1)
++  \quad\quad &\\
 \sum_{i=1}^{N/2}\iiint d\vec{r}_2d\omega_1d\omega_2
 \alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\beta^\ast(\omega_2)r_{12}^{-1}
-\psi_{(i+1)/2}(\vec{r}_2)\beta(\omega_2)\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1) -  &\\
+\psi_{(i+1)/2}(\vec{r}_2)\beta(\omega_2)\psi_{(j+1)/2}(\vec{r}_1)\alpha(\omega_1)
+-  \quad\quad &\\
 \sum_{i=1}^{N/2}\iiint d\vec{r}_2d\omega_1d\omega_2
 \alpha^\ast(\omega_1)\psi_{(i+1)/2}^\ast(\vec{r}_2)\beta^\ast(\omega_2)r_{12}^{-1}
-\psi_{(i+1)/2}(\vec{r}_1)\beta(\omega_2)\psi_{(j+1)/2}(\vec{r}_2)\alpha(\omega_1) = & 
+\psi_{(i+1)/2}(\vec{r}_1)\beta(\omega_2)\psi_{(j+1)/2}(\vec{r}_2)\alpha(\omega_1) 
+\quad\quad\quad & 
 \end{aligned}
 \]
 After computing the spin integrals we get
@@ -660,3 +664,57 @@ E_0 = 2\sum_a h_{aa} + \sum_a \sum_b \Big(2J_{ab} - K_{ab}\Big),
 \end{equation}
 where $h_{aa} = (a|h|a)$ and $J_{ab}$, $K_{ab}$ are defined in equations
 \eqref{c2e116}, \eqref{c2e117}.
+
+We now consider ways to solve \eqref{c3e68}. Roothaan devised a method to solve
+it by converting it into a matrix equation. It consists of choosing a basis set
+$\{\phi_\mu(\vec{r})|\mu = 1, \ldots, K\}$ to describe the molecular orbitals. 
+Thus, we write
+\begin{equation}\label{c3e70}
+\psi_i = \sum_{\mu=1}^K C_{\mu i}\phi_\mu
+\end{equation}
+for each of the $K$ molecular orbitals. That is, $i$ too ranges from $1$ to $K$. 
+the system. We will explain the reason for the range of $i$ after deriving
+Roothaan equations. Substituting \eqref{c3e70} into \eqref{c3e68} gives
+\begin{equation}\label{c3e71}
+\sum_{\mu=1}^K C_{\mu i}f(1)\phi_mu = \varepsilon_i\sum_{\mu=1}^K C_{\mu
+i}\phi_\mu.
+\end{equation}
+Multiplying both sides by $\phi_\nu^\ast$ and integrating over all space,
+\[
+\sum_{\mu=1}^K C_{\mu i}\int\phi_\nu^\ast f(1)\phi_mu d\vec{r}_1 = 
+\varepsilon_i\sum_{\mu=1}^K C_{\mu i}\int\phi_\nu^\ast\phi_\mu d\vec{r}_1.
+\]
+Define the \emph{overlap matrix}
+\begin{equation}\label{c3e72}
+S_{\nu\mu} = \int\phi_\nu^\ast \phi_\mu d\vec{r},
+\end{equation}
+and the \emph{Fock matrix}
+\begin{equation}\label{c3e73}
+F_{\nu\mu} = \int d\vec{r}_1\phi_\nu^\ast(1)f(1)\phi_\mu(1)
+\end{equation}
+so that we have
+\begin{equation}\label{c3e74}
+\sum_{\mu=1}^K F_{\nu\mu} C_{\mu i} = \varepsilon_i\sum_{\mu=1}^K S_{\nu\mu}
+C_{\mu i},
+\end{equation}
+which in matrix form is
+\begin{equation}\label{c3e75}
+FC = \varepsilon SC.
+\end{equation}
+This is Roothaan equation. We start with a set of $K$ basis functions and
+compute the Fock and overlap matrices. The Fock matrix depends on the molecular
+hamiltonian. The overlap matrix depends only on the basis functions. We then
+solve \eqref{c3e75} to find the coefficients matrix $C$. From equation
+\eqref{c3e70} the $i$-th column of $C$ defines the $i$-th molecular orbital
+$\psi_i$. 
+
+The $C$ matrix is thus a transformation from the set $\{\phi_{\mu}\}$ to the set
+$\{\psi_i\}$. The basis set spans a subset of the full Hilbert space and
+molecular orbitals are just another orthonormal basis that span the same
+subspace. The SCF procedure consists in finding the molecular orbitals that
+minimise the ground-state energy.
+
+For a closed shell system of $N$-electrons, we need $N/2$ spatial orbitals. 
+Therefore, the basis set should be of a size $K \ge N/2$. For an open shell
+system, if there are $N_\alpha$ electrons in spin up state and $N_\beta$ in spin
+down state then we require $K \ge \max\{N_\alpha, B_\beta\}$.

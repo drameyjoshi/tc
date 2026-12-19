@@ -322,4 +322,28 @@ Therefore,
 \[
 \varepsilon_i = (i|h|i) + \sum_{b=1}^{N/2}\left[2(ii|bb) - (ib|bi)\right]
 \]
+
+\item\label{c3p10} Show that $C^\dagger S C = I$.
+We start with,
+\[
+\begin{aligned}
+\psi_i &= \sum_{\mu=1}^K C_{\mu i}\phi_\mu \\
+\psi_j &= \sum_{\nu=1}^K C_{\nu j}\phi_\nu 
+\end{aligned}
+\]
+Since the molecular orbitals are orthonormal,
+\[
+\int d\vec{r}\psi_i^\ast \psi_j = \delta_{ij}.
+\]
+Therfore,
+\[
+\begin{aligned}
+\sum_{\mu\nu} C_{\mu_i}^\ast\int d\vec{r}\phi_\mu^\ast\phi_\nu C_{\nu j} &=
+\delta_{ij} \\
+\sum_{\mu\nu} C_{i\mu}^\dagger S_{\mu\nu} C_{\nu j} &= \delta_{ij} \\
+C^\dagger S C &= \delta_{ij}.
+\end{aligned}
+\]
+
 \end{enumerate}
+
