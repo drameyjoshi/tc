@@ -345,5 +345,58 @@ C^\dagger S C &= \delta_{ij}.
 \end{aligned}
 \]
 
+\item\label{c3p11} The density operator.
+
+We will first illustrate the evaluation of the expectation value for a
+two-electron system for which
+\[
+\begin{aligned}
+\ket{\Psi_0} &= \frac{1}{\sqrt{2}}(\chi_1(\vec{x}_1)\chi_2(\vec{x}_2) -
+\chi_1(\vec{x}_2)\chi_2(\vec{x}_1)) \\
+&=\frac{\alpha(\omega_1)\psi(\vec{r}_1)\beta(\omega_2)\psi(\vec{r}_2) -
+\alpha(\omega_2)\psi(\vec{r}_2)\beta(\omega_1)\psi(\vec{r}_1)}
+{\sqrt{2}}
+\end{aligned}
+\]
+so that
+\[
+\begin{aligned}
+\braket{\Psi_0|\rho(\vec{r}_1 - \vec{r})|\Psi_0} &= \\
+\frac{1}{2} \iint d\omega_1 d\omega_2 \iint d\vec{r}_1 d\vec{r}_2
+\left\{|\alpha|^2|\beta|^2\psi^\ast(\vec{r}_1)\delta(\vec{r}_1 - \vec{r})
+\psi(\vec{r}_1)|\psi(\vec{r}_2)|^2 - \right. \\
+\alpha^\ast(\omega_1)\beta(\omega_1)\beta^\ast(\omega_2)\alpha(\omega_1)
+\psi^\ast(\vec{r}_1)\psi(\vec{r}_1)\delta(\vec{r}_1 - \vec{r})
+\psi^\ast(\vec{r}_2)\psi(\vec{r}_1) - \\
+\alpha^\ast(\omega_2)\beta(\omega_2)\beta^\ast(\omega_1)\alpha(\omega_2)
+\psi^\ast(\vec{r}_1)\psi(\vec{r}_1)\delta(\vec{r}_1 - \vec{r})
+\psi^\ast(\vec{r}_2)\psi(\vec{r}_1) + \\
+\left.|\alpha|^2|\beta|^2\psi^\ast(\vec{r}_1)\delta(\vec{r}_1 -
+\vec{r})\psi(\vec{r}_2)|\psi(\vec{r}_2)|^2 \right\} = \\
+|\psi(\vec{r})|^2
+\end{aligned}
+\]
+Similarly,
+\[
+\braket{\Psi_0|\rho(\vec{r}_2 - \vec{r})|\Psi_0} = 
+|\psi(\vec{r})|^2
+\]
+so that
+\[
+\braket{\Psi_0|\sum_{i=1}^2\rho(\vec{r}_i - \vec{r})|\Psi_0}=2|\psi(\vec{r})|^2
+\]
+
+In the general case of an $N$-electron system, we use case 1 of table 2.3 of the
+book to get
+\[
+\begin{aligned}
+\braket{\Psi_0|\sum_{i=1}^N\delta(\vec{r}_i - \vec{r})|\Psi_0} &=  
+\sum_{j=1}^N\braket{\chi_j|\sum_{j=1}^N\delta(\vec{r}_i - \vec{r})|\chi_j} \\
+& = 2\sum_{i=1}^N\sum_{j=1}^N\braket{\psi_j|\delta(\vec{r}_i - \vec{r})|\psi_j}
+\\
+&= 2\sum_{i=1}^N\sum_{j=1}^N|\psi_j(\vec{r})|^2\delta_{ij} \\
+&= 2\sum_{i=1}^N|\psi_j(\vec{r})|^2
+\end{aligned}
+\]
 \end{enumerate}
 
