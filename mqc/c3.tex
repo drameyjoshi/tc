@@ -514,15 +514,15 @@ For $N$ odd or for open systems we can use the unrestricted Hartree-Fock method.
 Restricted spin orbitals have the form
 \begin{equation}\label{c3e54}
 \begin{aligned}
-\chi_i(\vec{x}) &= \psi_{(i+1)/2}(\vec{r})\alpha(\omega) & \text{ } i \text{ even}\\
-\chi_i(\vec{x}) &= \psi_{i/2}(\vec{r})\beta(\omega) & \text{ } i \text{ odd}
+\chi_i(\vec{x}) &= \psi_{(i+1)/2}(\vec{r})\alpha(\omega)&\text{ }i\text{ odd}\\
+\chi_i(\vec{x}) &= \psi_{i/2}(\vec{r})\beta(\omega) & \text{ } i \text{ even}
 \end{aligned}
 \end{equation}
 or in our shorter notation,
 \begin{equation}\label{c3e55}
 \begin{aligned}
-\chi_i(\vec{x}) &= \psi_{(i+1)/2} & \text{ } i \text{ even} \\
-\chi_i(\vec{x}) &= \bar{\psi}_{(i+1)/2} & \text{ } i \text{ odd} 
+\chi_i(\vec{x}) &= \psi_{(i+1)/2} & \text{ } i \text{ odd} \\
+\chi_i(\vec{x}) &= \bar{\psi}_{i/2} & \text{ } i \text{ even} 
 \end{aligned}
 \end{equation}
 so that the ground state is
@@ -718,3 +718,37 @@ For a closed shell system of $N$-electrons, we need $N/2$ spatial orbitals.
 Therefore, the basis set should be of a size $K \ge N/2$. For an open shell
 system, if there are $N_\alpha$ electrons in spin up state and $N_\beta$ in spin
 down state then we require $K \ge \max\{N_\alpha, B_\beta\}$.
+
+\subsection{The charge density}
+In a closed-shell system, there are two electrons in a single spatial orbital
+$\psi_i$, one in spin state $\alpha$ and the other in $\beta$. Therefore, the
+probability of finding an electron described by this spatial wavefunction, 
+irrespective of its spin, in a volume element $d\vec{r}$ is $(|\psi_i|^2 + 
+|\psi_i|^2)d\vec{r}$. The probability of finding any electron in this
+$N$-electron system in a volume element $d\vec{r}$ is
+\begin{equation}\label{c3e76}
+\rho(\vec{r})d\vec{r} = 2\sum_{a=1}^{N/2}|\psi_a(\vec{r}|^2.
+\end{equation}
+It is easy to verify that
+\[
+\int\rho(\vec{r})d\vec{r} = 2\sum_{a=1}^{N/2}\int|\psi_(\vec{r})|^2 d\vec{r} =
+2\sum_{a=1}^{N/2} 1 = N.
+\]
+There indeed are $N$ electrons in the sytem. Using \eqref{c3e70} in the
+expression for $\rho$, we get
+\begin{equation}\label{c3e77}
+\begin{aligned}
+\rho(\vec{r} &= 2\sum_{a=1}^{N/2}\psi_a^\ast(\vec{r})\psi_a(\vec{r}) \\
+&= 2\sum_{a=1}^{N/2}\sum_{\mu=1}^KC_{\mu a}^\ast\phi^\ast_\mu(\vec{r})
+\sum_{\nu=1}^K C_{\nu a}\phi_\nu(\vec{r}) \\
+&= \sum_{\mu,\nu=1}^K\left[2\sum_{a=1}^{N/2}C_{\mu a}^\ast C_{\nu a}\right]
+\phi_\mu^\ast(\vec{r})\phi_\nu(\vec{r}) \\
+&= \sum_{\mu, \nu=1}^K P_{\mu\nu}\phi_\mu^\ast(\vec{r})\phi_\nu(\vec{r}),
+\end{aligned}
+\end{equation}
+where the matrix
+\begin{equation}\label{c3e78}
+P_{\mu\nu} = 2\sum_{a=1}^{N/2}C_{\mu a}^\ast C_{\nu a}
+\end{equation}
+is called the density matrix. In atomic units, $\rho$ is also the charge
+density. Therefore, $P$ is also called  the charge density matrix.

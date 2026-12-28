@@ -398,5 +398,45 @@ book to get
 &= 2\sum_{i=1}^N|\psi_j(\vec{r})|^2
 \end{aligned}
 \]
+
+\item\label{c3p12} Idempotency of $P/2$.
+\[
+\begin{aligned}
+PSP &= \sum_{\sigma\rho}P_{\mu\sigma}S_{\sigma\rho}P_{\rho\nu} \\
+&= 4\sum_{\sigma\rho}\sum_{a,b=1}^{N/2}C_{\mu a}C^\ast_{\sigma a} S_{\sigma\rho}
+C_{\rho b}C^\ast_{\nu b} \\
+&= 4\sum_{a,b=1}^{N/2}C_{\mu a}\delta_{ab}C^\ast_{\nu b} \\
+&= 4\sum_{a=1}^{N/2}C_{\mu a}C^\ast_{\nu a} = 2P
+\end{aligned}
+\]
+If the basis is orthonormal, the overlap matrix $S$ is identity and
+\[
+PSP = P^2 = 2P \Rightarrow \left(\frac{P}{2}\right)^2 = \frac{P}{2}.
+\]
+
+\item\label{c3p13} Closed-shell Fock operator.
+From \eqref{c3e64},
+\[
+f(\vec{r}_1) = h(\vec{r}_1) + \sum_{i=1}^{N/2}\int d\vec{r}_2
+\psi_j^\ast(\vec{r}_2)r_{12}^{-1}(2 - P_{12})\psi_j(\vec{r}_2).
+\]
+Here we replaced the index $(i+1)/2$ with $j$ for sake of simpler notation. The
+index $i$ is assumed to be odd in \eqref{c3e64} so that $(i + 1)/2$ is also an
+integer. We label it $j$. From \eqref{c3e70},
+\[
+\psi_j = \sum_{\mu=1}^K C_{\mu j}\phi_\mu
+\]
+so that
+\[
+\begin{aligned}
+f(\vec{r}_1) &= h(\vec{r}_1) + \sum_{j=1}^{N/2}\sum_{\mu,\nu=1}^K C_{\mu j}^\ast
+\int d\vec{r}_2 \phi_\mu^\ast(\vec{r}_2)r_{12}^{-1}(1 - P_{12})C_{\nu j}
+\phi_\nu(\vec{r}_2) \\
+&= h(\vec{r}_1) + \frac{1}{2}\sum_{i=1}^{N/2} P_{\mu\nu}
+\int d\vec{r}_2 \phi_\mu^\ast(\vec{r}_2)r_{12}^{-1}(1 - P_{12})
+\phi_\nu(\vec{r}_2), 
+\end{aligned}
+\]
+where we used the definition of the density matrix.
 \end{enumerate}
 
